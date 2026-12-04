@@ -94,14 +94,13 @@ One important cleaning choice tied to how the data is generated: not every leagu
 </table>
 </div>
 
-The gold-difference histogram is roughly symmetric around zero. That makes sense, because every game contributes one team that is ahead and one team that is behind by the same amount. Game length is skewed toward the middle of the range, with most pro games ending somewhere around 30 to 40 minutes.
-
 <p class="plot-title">Distribution of Gold Difference at 15 Minutes</p>
 <p class="plot-subtitle">Each game contributes one mirrored pair of team differences</p>
 <div class="plot-frame">
   <iframe scrolling="no" src="assets/plots/gold-hist.html" loading="lazy" title="Gold difference histogram"></iframe>
 </div>
 <p class="plot-caption">Univariate: distribution of gold difference at 15 minutes.</p>
+The gold-difference histogram is roughly symmetric around zero. That makes sense, because every game contributes one team that is ahead and one team that is behind by the same amount.
 
 <p class="plot-title">Distribution of Professional Game Lengths (2022)</p>
 <p class="plot-subtitle">Most pro games end between 30 and 40 minutes</p>
@@ -109,6 +108,7 @@ The gold-difference histogram is roughly symmetric around zero. That makes sense
   <iframe scrolling="no" src="assets/plots/game-length-hist.html" loading="lazy" title="Game length histogram"></iframe>
 </div>
 <p class="plot-caption">Univariate: distribution of professional game lengths in 2022.</p>
+Game length is skewed toward the middle of the range, with most pro games ending somewhere around 30 to 40 minutes.
 
 Looking at gold difference by outcome, winning teams are usually already ahead at 15 minutes, and losing teams are usually behind. The medians sit around +1.6k gold for wins and -1.6k for losses, so the early gold gap is clearly tied to who closes the game.
 

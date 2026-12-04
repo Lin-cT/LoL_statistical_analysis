@@ -108,9 +108,7 @@ The gold-difference histogram is roughly symmetric around zero. That makes sense
   <iframe scrolling="no" src="assets/plots/game-length-hist.html" loading="lazy" title="Game length histogram"></iframe>
 </div>
 <p class="plot-caption">Univariate: distribution of professional game lengths in 2022.</p>
-Game length is skewed toward the middle of the range, with most pro games ending somewhere around 30 to 40 minutes.
-
-Looking at gold difference by outcome, winning teams are usually already ahead at 15 minutes, and losing teams are usually behind. The medians sit around +1.6k gold for wins and -1.6k for losses, so the early gold gap is clearly tied to who closes the game.
+Game length is skewed toward the middle of the range, with most pro games ending somewhere around 30 to 40 minutes. Pros are especially good at assessing when a situation can be pushed into a win, so games are not typically dragged out since they are able to push a lead into a win.
 
 <p class="plot-title">Gold at 15 Minutes Separates Winners from Losers</p>
 <p class="plot-subtitle">Team gold difference at 15 minutes in 2022 pro play</p>
@@ -118,8 +116,7 @@ Looking at gold difference by outcome, winning teams are usually already ahead a
   <iframe scrolling="no" src="assets/plots/gold-box.html" loading="lazy" title="Gold difference winners vs losers"></iframe>
 </div>
 <p class="plot-caption">Bivariate: gold difference at 15 minutes for winning vs. losing teams.</p>
-
-When I bucket teams by how far ahead or behind they are, the pattern gets even clearer. A tiny lead (0 to 1k) only wins about 57% of the time, but a 5k+ lead wins about 97% of the time. So it is not just “being ahead” that matters. The size of the lead matters a lot.
+Looking at gold difference by outcome, winning teams are usually already ahead at 15 minutes, and losing teams are usually behind. With more gold early on, game-changing items can be bought sooner which would ultimately convert into a win. The medians sit around +1.6k gold for wins and -1.6k for losses, so the early gold gap is clearly tied to who closes the game.
 
 <p class="plot-title">How Much Does a 15-Minute Gold Lead Matter?</p>
 <p class="plot-subtitle">Win rate by gold lead or deficit at 15 minutes (2022)</p>
@@ -127,8 +124,7 @@ When I bucket teams by how far ahead or behind they are, the pattern gets even c
   <iframe scrolling="no" src="assets/plots/gold-buckets.html" loading="lazy" title="Win rate by gold lead size"></iframe>
 </div>
 <p class="plot-caption">Bivariate: win rate by size of the 15-minute gold lead or deficit.</p>
-
-I also compared lead types across leagues. Gold leads usually convert into wins more reliably than CS leads, and some leagues look “safer” once a team gets ahead. PCS and VCS convert early leads more often than CBLOL or LCK, which is what pushed me toward the hypothesis test later.
+When I bucket teams by how far ahead or behind they are, the pattern gets even clearer. A tiny lead (0 to 1k) only wins about 57% of the time, but a 5k+ lead wins about 97% of the time. So it is not just “being ahead” that matters. The size of the lead matters a lot.
 
 <p class="plot-title">How Reliable Is a 15-Minute Lead in Each League?</p>
 <p class="plot-subtitle">Win rate of teams ahead at 15 minutes, by lead type</p>
@@ -136,6 +132,7 @@ I also compared lead types across leagues. Gold leads usually convert into wins 
   <iframe scrolling="no" src="assets/plots/league-leads.html" loading="lazy" title="Lead reliability by league"></iframe>
 </div>
 <p class="plot-caption">Bivariate: how often each type of 15-minute lead converts into a win, by league.</p>
+I also compared lead types across leagues. Gold leads usually convert into wins more reliably than CS leads, and some leagues look “safer” once a team gets ahead. PCS and VCS convert early leads more often than CBLOL or LCK, which is what pushed me toward the hypothesis test later.
 
 ### Interesting aggregate
 

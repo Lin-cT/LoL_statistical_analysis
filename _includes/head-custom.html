@@ -4,6 +4,20 @@
 <meta name="theme-color" content="#0A1428">
 <script>
   document.addEventListener("DOMContentLoaded", function () {
+    /* Mark plot frames that actually overflow so we can drop the grey inner edge */
+    function markScrollablePlots() {
+      document.querySelectorAll(".plot-frame").forEach(function (frame) {
+        var scrolls = frame.scrollWidth > frame.clientWidth + 1;
+        frame.classList.toggle("plot-frame--scrollable", scrolls);
+      });
+    }
+
+    markScrollablePlots();
+    window.addEventListener("resize", markScrollablePlots);
+    /* iframes finish layout a moment later */
+    setTimeout(markScrollablePlots, 300);
+    setTimeout(markScrollablePlots, 1200);
+
     if (window.matchMedia("(max-width: 800px)").matches) return;
 
     var left = document.createElement("div");
@@ -19,6 +33,9 @@
 
     var header = document.querySelector(".page-header");
     var ticking = false;
+    /* Natural pixel size of assets/images/map-*.jpg */
+    var IMG_W = 533;
+    var IMG_H = 1600;
 
     function updateMapRails() {
       ticking = false;
@@ -31,25 +48,30 @@
       right.style.top = top + "px";
       document.documentElement.style.setProperty("--map-top", top + "px");
 
-      // Reach the lower viewport (yellow-line zone), leaving a little fade room.
       var height = Math.max(280, window.innerHeight - top - 8);
       left.style.height = height + "px";
       right.style.height = height + "px";
 
-      // Zoom in (crop) while scrolling — never stretch the source art.
-      var zoom = 145 + Math.min(scrolled * 0.045, 55); // 145% → ~200%
-      var size = "auto " + zoom + "%";
-      left.style.backgroundSize = size;
-      right.style.backgroundSize = size;
+      // background-size: 100% auto → drawn height from rail width, no stretching
+      var railW = left.offsetWidth || 1;
+      var drawnH = railW * (IMG_H / IMG_W);
+      var maxShift = Math.max(0, drawnH - height);
 
-      var shift = Math.min(scrolled * 0.08, 120);
+      // Pan the map with page scroll until the bottom of the image is reached, then stop.
+      var shift = Math.min(scrolled * 0.55, maxShift);
+
+      left.style.backgroundSize = "100% auto";
+      right.style.backgroundSize = "100% auto";
       left.style.backgroundPosition = "right " + (-shift) + "px";
       right.style.backgroundPosition = "left " + (-shift) + "px";
     }
 
     function onScrollOrResize() {
       if (!ticking) {
-        window.requestAnimationFrame(updateMapRails);
+        window.requestAnimationFrame(function () {
+          updateMapRails();
+          markScrollablePlots();
+        });
         ticking = true;
       }
     }

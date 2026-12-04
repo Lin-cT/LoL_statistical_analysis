@@ -2,3 +2,49 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0A1428">
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (window.matchMedia("(max-width: 800px)").matches) return;
+
+    var left = document.createElement("div");
+    left.className = "map-rail map-rail--left";
+    left.setAttribute("aria-hidden", "true");
+
+    var right = document.createElement("div");
+    right.className = "map-rail map-rail--right";
+    right.setAttribute("aria-hidden", "true");
+
+    document.body.appendChild(left);
+    document.body.appendChild(right);
+
+    var header = document.querySelector(".page-header");
+    var gap = 20; // px breathing room under the banner / viewport top
+    var ticking = false;
+
+    function updateMapRails() {
+      ticking = false;
+      var headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+      // Sit just under the header while it's on screen; stick near the top afterward.
+      var top = Math.max(headerBottom + gap, gap);
+      left.style.top = top + "px";
+      right.style.top = top + "px";
+
+      // Subtle parallax so the map drifts as you scroll, then rides along once stuck.
+      var scrolled = Math.max(0, window.scrollY || window.pageYOffset || 0);
+      var shift = Math.min(scrolled * 0.12, 160);
+      left.style.backgroundPosition = "right " + (-shift) + "px";
+      right.style.backgroundPosition = "left " + (-shift) + "px";
+    }
+
+    function onScrollOrResize() {
+      if (!ticking) {
+        window.requestAnimationFrame(updateMapRails);
+        ticking = true;
+      }
+    }
+
+    updateMapRails();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize);
+  });
+</script>

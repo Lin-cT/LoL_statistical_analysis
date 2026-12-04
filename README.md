@@ -2,16 +2,28 @@
 
 ## Introduction
 
-<details class="write-guide" open>
-  <summary>What to write here (scratch notes)</summary>
-  <ul>
-    <li>2022 Oracle’s Elixir pro match data — what it is, why esports / early-game snowballs matter</li>
-    <li>Dataset size: 150,228 rows · 12,519 games · each game = 10 player rows + 2 team rows</li>
-    <li>Central question: how reliable is a 15-minute lead, and does that reliability differ by league?</li>
-    <li>Why care: draft / coaching / “when is a lead safe?” / region style differences</li>
-    <li>Relevant columns to name: <code>golddiffat15</code>, <code>xpdiffat15</code>, <code>csdiffat15</code>, <code>killdiffat15</code>, early objectives, <code>league</code>, <code>side</code>, <code>result</code></li>
-  </ul>
-</details>
+League of Legends is a widely popular multiplayer online battle arena (MOBA) game developed by Riot Games. First released in 2009, it has since exploded in popularity, attracting millions of players worldwide. Professional play is a key aspect of League, bringing the community together to root for their favorite players and teams. Oracle’s Elixir maintains datasets of professional games played within each year, with multiple columns of valuable information regarding individual player and overall team performance. In the 2022 dataset, there are a total of 150,228 rows representing 12,519 unique games. Each game consists of 10 individual player rows and 2 team rows.
+
+Within the game of League itself, there are many factors that contribute to a win, many of which involve gaining an advantage over the opposing team early on in the game. Players can accumulate gold to purchase stronger items, gain experience (XP) to level up their champions, kill opposing players, and secure various objectives throughout the map. These advantages can allow teams to further extend their leads as the game progresses, a concept commonly referred to as “snowballing.” However, having an early-game advantage does not necessarily guarantee a victory, as teams can make mistakes, lose important objectives, or allow the opposing team to catch up.
+
+Additionally, professional League of Legends is played across numerous regional leagues, each of which may have different playstyles, strategies, and approaches to maintaining a lead. Some leagues may be more effective at converting early-game advantages into victories, while others may be more susceptible to losing their leads.
+
+This leads us to the central question:
+How reliable is a 15-minute lead in predicting the outcome of a professional League of Legends game, and does this reliability differ across leagues?
+
+Understanding the relationship between early-game advantages and the final outcome of a game can be valuable to professional players, coaches, analysts, and even casual viewers. For professional teams, identifying which types of early-game advantages are most strongly associated with winning could help inform drafting decisions, gameplay strategies, and coaching. For viewers, this analysis can provide a better understanding of how significant an early-game lead actually is and whether a team that is currently ahead is likely to maintain its advantage.
+
+To answer this question, several relevant columns will be examined and analyzed:
+
+- **`golddiffat15`**: The difference in total gold between a team and its opponent at 15 minutes.
+- **`xpdiffat15`**: The difference in total experience points (XP) between a team and its opponent at 15 minutes.
+- **`csdiffat15`**: The difference in creep score (CS), a measure of farming, between a team and its opponent at 15 minutes.
+- **`killdiffat15`**: The difference in champion kills between a team and its opponent at 15 minutes.
+- **`league`**: The professional league in which the game was played.
+- **`side`**: Whether the team played on the blue or red side of the map.
+- **`result`**: The final outcome of the game for a team, represented by 1 for a win and 0 for a loss.
+
+I will also consider information regarding objectives secured throughout the game to further understand the factors associated with winning. By analyzing these variables, I hope to determine which types of early-game leads are the most reliable indicators of victory and whether their predictive strength varies across professional leagues.
 
 ## Data Cleaning and Exploratory Data Analysis
 

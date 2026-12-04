@@ -124,7 +124,7 @@ Looking at gold difference by outcome, winning teams are usually already ahead a
   <iframe scrolling="no" src="assets/plots/gold-buckets.html" loading="lazy" title="Win rate by gold lead size"></iframe>
 </div>
 <p class="plot-caption">Bivariate: win rate by size of the 15-minute gold lead or deficit.</p>
-When I bucket teams by how far ahead or behind they are, the pattern gets even clearer. A tiny lead (0 to 1k) only wins about 57% of the time, but a 5k+ lead wins about 97% of the time. So it is not just “being ahead” that matters. The size of the lead matters a lot.
+A tiny lead (0 to 1k) only wins about 57% of the time, but a 5k+ lead wins about 97% of the time. So it is not just being ahead that matters, the size of the lead matters as well.
 
 <p class="plot-title">How Reliable Is a 15-Minute Lead in Each League?</p>
 <p class="plot-subtitle">Win rate of teams ahead at 15 minutes, by lead type</p>
@@ -169,12 +169,12 @@ To check dependency, I ran permutation tests on whether `golddiffat15` is missin
 
 I wanted to test whether a 15-minute gold lead is equally reliable in LCK and VCS.
 
-**Null hypothesis:** Among teams leading in gold at 15 minutes, the win rate is the same in LCK and VCS, and any observed difference is due to random chance.
+**Null Hypothesis:** Among teams leading in gold at 15 minutes, the win rate is the same in LCK and VCS, and any observed difference is due to random chance.
 
-**Alternative hypothesis:** The win rates are different.
+**Alternative Hypothesis:** The win rates are different.
 
-**Test statistic:** the absolute difference in win rate between the two leagues.  
-**Significance level:** 0.05.
+**Test Statistic:** the absolute difference in win rate between the two leagues.  
+**Significance Level:** 0.05.
 
 I used a two-sided absolute difference because I was asking whether the rates differ at all, not whether one specific league is higher before looking at the result. Absolute difference is a good fit for that question because large gaps in either direction count as evidence against the null.
 
@@ -236,14 +236,14 @@ For fairness, I asked whether the final model is less accurate on major-region g
 
 - **Group X:** games from LCK, LEC, and LCS  
 - **Group Y:** games from all other leagues  
-- **Evaluation metric:** accuracy, for the same reason as before: the classes are balanced, and both kinds of mistakes matter equally
+- **Evaluation Metric:** accuracy, for the same reason as before: the classes are balanced, and both kinds of mistakes matter equally
 
-**Null hypothesis:** The model is fair. Accuracy for LCK/LEC/LCS games and for other leagues is roughly the same, and any difference is due to random chance.
+**Null Hypothesis:** The model is fair. Accuracy for LCK/LEC/LCS games and for other leagues is roughly the same, and any difference is due to random chance.
 
-**Alternative hypothesis:** The model is unfair. Accuracy for LCK/LEC/LCS games is lower than for other leagues.
+**Alternative Hypothesis:** The model is unfair. Accuracy for LCK/LEC/LCS games is lower than for other leagues.
 
-**Test statistic:** accuracy(other leagues) − accuracy(LCK/LEC/LCS)  
-**Significance level:** 0.05
+**Test Statistic:** accuracy(other leagues) − accuracy(LCK/LEC/LCS)  
+**Significance Level:** 0.05
 
 I kept this one-sided because the concern going in was that major leagues might be harder to predict if those games are more even and leads are less decisive there.
 

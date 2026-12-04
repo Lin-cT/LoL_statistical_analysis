@@ -18,20 +18,31 @@
     document.body.appendChild(right);
 
     var header = document.querySelector(".page-header");
-    var gap = 20; // px breathing room under the banner / viewport top
     var ticking = false;
 
     function updateMapRails() {
       ticking = false;
       var headerBottom = header ? header.getBoundingClientRect().bottom : 0;
-      // Sit just under the header while it's on screen; stick near the top afterward.
-      var top = Math.max(headerBottom + gap, gap);
+      var scrolled = Math.max(0, window.scrollY || window.pageYOffset || 0);
+
+      // Below the banner at first; pin flush to the top once you scroll past it.
+      var top = headerBottom > 0 ? headerBottom + 16 : 0;
       left.style.top = top + "px";
       right.style.top = top + "px";
+      document.documentElement.style.setProperty("--map-top", top + "px");
 
-      // Subtle parallax so the map drifts as you scroll, then rides along once stuck.
-      var scrolled = Math.max(0, window.scrollY || window.pageYOffset || 0);
-      var shift = Math.min(scrolled * 0.12, 160);
+      // Reach the lower viewport (yellow-line zone), leaving a little fade room.
+      var height = Math.max(280, window.innerHeight - top - 8);
+      left.style.height = height + "px";
+      right.style.height = height + "px";
+
+      // Zoom in (crop) while scrolling — never stretch the source art.
+      var zoom = 145 + Math.min(scrolled * 0.045, 55); // 145% → ~200%
+      var size = "auto " + zoom + "%";
+      left.style.backgroundSize = size;
+      right.style.backgroundSize = size;
+
+      var shift = Math.min(scrolled * 0.08, 120);
       left.style.backgroundPosition = "right " + (-shift) + "px";
       right.style.backgroundPosition = "left " + (-shift) + "px";
     }

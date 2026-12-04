@@ -63,7 +63,7 @@
 
 <p class="plot-title">Gold at 15 Minutes Separates Winners from Losers</p>
 <p class="plot-subtitle">Team gold difference at 15 minutes in 2022 pro play</p>
-<div class="plot-frame plot-frame--legend">
+<div class="plot-frame plot-frame--legend plot-frame--wide">
   <iframe src="assets/plots/gold-box.html" loading="lazy" title="Gold difference winners vs losers"></iframe>
 </div>
 <p class="plot-caption">Bivariate: gold difference at 15 minutes for winning vs. losing teams.</p>

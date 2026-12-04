@@ -72,37 +72,52 @@ body {
   display: none !important;
 }
 
-/* Summoner's Rift side rails — start below header, then stick while scrolling */
+/* Summoner's Rift side rails — start below header, stick to top while scrolling */
 .map-rail {
   position: fixed;
   top: var(--map-top, 220px);
-  bottom: 0;
+  /* Reach the lower viewport (yellow-line area); bottom edge is faded, not sharp */
+  height: calc(100vh - var(--map-top, 220px) - 0.5rem);
+  bottom: auto;
   width: var(--map-width);
   pointer-events: none;
   z-index: 0;
   opacity: 0.95;
   background-repeat: no-repeat;
-  background-size: cover;
+  /* Zoom/crop only — never stretch the map art */
+  background-size: auto 145%;
   background-position: center top;
   filter: saturate(1.35) brightness(1.45) contrast(1.15);
-  transition: opacity 0.25s ease;
-  will-change: top, background-position;
+  will-change: top, background-position, background-size, height;
 }
 
 .map-rail--left {
   left: 0;
   background-image: url("../images/map-left.jpg");
-  background-position: right center;
-  mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.95) 62%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.95) 62%, transparent 100%);
+  background-position: right top;
+  /* Side fade + bottom fade (no sharp bottom edge) */
+  -webkit-mask-image:
+    linear-gradient(to right, #000 0%, #000 58%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, #000 0%, #000 58%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
+  mask-composite: intersect;
 }
 
 .map-rail--right {
   right: 0;
   background-image: url("../images/map-right.jpg");
-  background-position: left center;
-  mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.95) 62%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.95) 62%, transparent 100%);
+  background-position: left top;
+  -webkit-mask-image:
+    linear-gradient(to left, #000 0%, #000 58%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to left, #000 0%, #000 58%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
+  mask-composite: intersect;
 }
 
 .main-content {
@@ -181,10 +196,12 @@ body {
 }
 
 .main-content table {
-  display: block;
-  overflow-x: auto;
+  display: table !important;
+  width: max-content !important;
+  max-width: 100%;
+  margin-left: auto !important;
+  margin-right: auto !important;
   border-collapse: collapse;
-  width: 100%;
   background: rgba(17, 28, 46, 0.55);
   border: 1px solid rgba(200, 155, 60, 0.35);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
@@ -308,8 +325,9 @@ body {
   z-index: 0;
   display: block;
   width: 100%;
-  min-width: 0;
-  height: 480px;
+  /* Keep charts fully drawable; frame scrolls horizontally if the column is narrower */
+  min-width: 720px;
+  height: 500px;
   border: 0;
   border-radius: 4px;
   background: rgba(10, 20, 40, 0.72);
@@ -317,18 +335,19 @@ body {
 
 /* Charts with legends need a taller viewport so the legend stays visible */
 .plot-frame--legend iframe {
+  min-width: 760px;
+  height: 560px;
+}
+
+/* Categorical / dense charts: need more width so labels stay readable */
+.plot-frame--wide iframe {
+  min-width: 860px;
   height: 540px;
 }
 
-/* Categorical / dense charts: shrink when possible, else scroll horizontally */
-.plot-frame--wide iframe {
-  min-width: 780px;
-  height: 520px;
-}
-
 .plot-frame--wide.plot-frame--legend iframe {
-  min-width: 920px;
-  height: 620px;
+  min-width: 960px;
+  height: 640px;
 }
 
 .plot-title {
@@ -360,21 +379,23 @@ body {
 
 @media screen and (max-width: 700px) {
   .plot-frame iframe {
-    height: 420px;
+    min-width: 640px;
+    height: 440px;
   }
 
   .plot-frame--legend iframe {
-    height: 480px;
+    min-width: 680px;
+    height: 500px;
   }
 
   .plot-frame--wide iframe {
-    min-width: 680px;
-    height: 460px;
+    min-width: 720px;
+    height: 480px;
   }
 
   .plot-frame--wide.plot-frame--legend iframe {
-    min-width: 760px;
-    height: 520px;
+    min-width: 800px;
+    height: 560px;
   }
 
   .project-name {

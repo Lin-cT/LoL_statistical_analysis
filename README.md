@@ -1,4 +1,4 @@
-<p class="byline"><strong>Lindsay Tang</strong> · DSC 80 Final Project · UC San Diego</p>
+<p class="byline"><strong>Lindsay Tang</strong></p>
 
 ## Introduction
 

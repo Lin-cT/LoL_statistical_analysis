@@ -214,10 +214,10 @@ Before tuning, I planned to search over decision-tree depth and split size, plus
 
 The engineered features were:
 
-- an “ahead in gold” indicator from a `Binarizer` at 0, because win rate jumps when a team crosses from behind to ahead  
-- an early objective count from a `FunctionTransformer`, combining first blood, first dragon, and first herald into one 0–3 measure of early map control  
+- An “ahead in gold” indicator from a `Binarizer` at 0, because win rate jumps when a team crosses from behind to ahead  
+- An early objective count from a `FunctionTransformer`, combining first blood, first dragon, and first herald into one 0–3 measure of early map control  
 - `StandardScaler` on the lead columns, because logistic regression’s regularization penalizes coefficients together and gold is on a totally different scale from kill difference  
-- a league group encoding as one more candidate, since Step 4 suggested leads may convert differently by region
+- A league group encoding as one more candidate, since Step 4 suggested leads may convert differently by region
 
 The search picked **logistic regression with `C = 0.01`** and feature set 3: gold/XP/CS/kill leads, side, the ahead-in-gold flag, and the early objective count. Adding the XP, CS, and kill leads helped the most. Adding league on top basically did not help, which was interesting after the hypothesis test. It suggests that once you already know the size of the lead, the league label itself does not add much predictive signal.
 

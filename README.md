@@ -1,3 +1,5 @@
+<p class="byline"><strong>Project By: Lindsay Tang</strong></p>
+
 ## Introduction
 
 <details class="write-guide" open>

@@ -47,26 +47,36 @@
   </ul>
 </details>
 
+<p class="plot-title">Distribution of Gold Difference at 15 Minutes</p>
+<p class="plot-subtitle">Each game contributes one mirrored pair of team differences</p>
 <div class="plot-frame">
   <iframe src="assets/plots/gold-hist.html" loading="lazy" title="Gold difference histogram"></iframe>
 </div>
 <p class="plot-caption">Univariate: distribution of gold difference at 15 minutes.</p>
 
+<p class="plot-title">Distribution of Professional Game Lengths (2022)</p>
+<p class="plot-subtitle">Most pro games end between 30 and 40 minutes</p>
 <div class="plot-frame">
   <iframe src="assets/plots/game-length-hist.html" loading="lazy" title="Game length histogram"></iframe>
 </div>
 <p class="plot-caption">Univariate: distribution of professional game lengths in 2022.</p>
 
+<p class="plot-title">Gold at 15 Minutes Separates Winners from Losers</p>
+<p class="plot-subtitle">Team gold difference at 15 minutes in 2022 pro play</p>
 <div class="plot-frame">
   <iframe src="assets/plots/gold-box.html" loading="lazy" title="Gold difference winners vs losers"></iframe>
 </div>
 <p class="plot-caption">Bivariate: gold difference at 15 minutes for winning vs. losing teams.</p>
 
+<p class="plot-title">How Much Does a 15-Minute Gold Lead Matter?</p>
+<p class="plot-subtitle">Win rate by gold lead or deficit at 15 minutes (2022)</p>
 <div class="plot-frame">
   <iframe src="assets/plots/gold-buckets.html" loading="lazy" title="Win rate by gold lead size"></iframe>
 </div>
 <p class="plot-caption">Bivariate: win rate by size of the 15-minute gold lead or deficit.</p>
 
+<p class="plot-title">How Reliable Is a 15-Minute Lead in Each League?</p>
+<p class="plot-subtitle">Win rate of teams ahead at 15 minutes, by lead type</p>
 <div class="plot-frame">
   <iframe src="assets/plots/league-leads.html" loading="lazy" title="Lead reliability by league"></iframe>
 </div>
@@ -107,6 +117,8 @@ Win rate when behind vs. ahead in gold at 15 minutes:
   </ul>
 </details>
 
+<p class="plot-title">Missingness vs. Towers: Permutation Test</p>
+<p class="plot-subtitle">Absolute difference in mean towers destroyed, missing vs. not missing</p>
 <div class="plot-frame">
   <iframe src="assets/plots/missingness.html" loading="lazy" title="Missingness permutation test"></iframe>
 </div>
@@ -125,6 +137,8 @@ Win rate when behind vs. ahead in gold at 15 minutes:
   </ul>
 </details>
 
+<p class="plot-title">LCK vs. VCS Gold-Lead Reliability</p>
+<p class="plot-subtitle">Permutation distribution of |win-rate difference| among teams ahead at 15</p>
 <div class="plot-frame">
   <iframe src="assets/plots/hypothesis.html" loading="lazy" title="Hypothesis test permutation distribution"></iframe>
 </div>
@@ -170,6 +184,8 @@ Win rate when behind vs. ahead in gold at 15 minutes:
   </ul>
 </details>
 
+<p class="plot-title">Hyperparameter Search Results by Feature Set</p>
+<p class="plot-subtitle">5-fold CV accuracy for each feature set and model</p>
 <div class="plot-frame">
   <iframe src="assets/plots/model-search.html" loading="lazy" title="Model search comparison"></iframe>
 </div>
@@ -188,6 +204,8 @@ Win rate when behind vs. ahead in gold at 15 minutes:
   </ul>
 </details>
 
+<p class="plot-title">Fairness Check: Accuracy by League Group</p>
+<p class="plot-subtitle">Permutation distribution of accuracy(Other) − accuracy(LCK/LEC/LCS)</p>
 <div class="plot-frame">
   <iframe src="assets/plots/fairness.html" loading="lazy" title="Fairness permutation test"></iframe>
 </div>

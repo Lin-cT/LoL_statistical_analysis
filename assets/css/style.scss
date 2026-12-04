@@ -241,11 +241,31 @@ body {
   width: 100%;
   /* Match Plotly figure heights so titles are not clipped and empty space
      does not collect at the bottom of the frame */
-  height: 580px;
+  height: 540px;
   border: 0;
   border-radius: 4px;
   background: rgba(10, 20, 40, 0.72);
   overflow: hidden;
+}
+
+.plot-title {
+  margin: 1.6rem 0 0.55rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--lol-gold);
+  text-shadow:
+    0 1px 0 rgba(240, 230, 210, 0.25),
+    0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.plot-subtitle {
+  margin: -0.25rem 0 0.85rem;
+  text-align: center;
+  color: var(--lol-muted);
+  font-size: 0.95rem;
 }
 
 .plot-caption {

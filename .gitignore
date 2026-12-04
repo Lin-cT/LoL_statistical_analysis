@@ -1,0 +1,3 @@
+# Keep the huge source map out of GitHub; only the cropped web assets are needed
+Base.png
+.DS_Store

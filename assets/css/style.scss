@@ -207,6 +207,37 @@ body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
+/* Wide sample table: scroll sideways instead of clipping columns */
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 0.85rem 0 1.5rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: rgba(200, 155, 60, 0.55) rgba(10, 20, 40, 0.35);
+  scrollbar-width: thin;
+  border: 1px solid rgba(200, 155, 60, 0.35);
+  border-radius: 4px;
+  background: rgba(17, 28, 46, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.table-scroll table {
+  margin: 0 !important;
+  max-width: none !important;
+  width: max-content !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.table-scroll th,
+.table-scroll td {
+  white-space: nowrap;
+  padding: 0.55rem 0.85rem;
+}
+
 .main-content th {
   background: rgba(200, 155, 60, 0.15);
   color: var(--lol-gold);
@@ -327,7 +358,7 @@ body {
   width: 100%;
   /* Keep charts fully drawable; frame scrolls horizontally if the column is narrower */
   min-width: 720px;
-  height: 500px;
+  height: 540px; /* room for axis titles */
   border: 0;
   border-radius: 4px;
   background: rgba(10, 20, 40, 0.72);
@@ -336,18 +367,18 @@ body {
 /* Charts with legends need a taller viewport so the legend stays visible */
 .plot-frame--legend iframe {
   min-width: 760px;
-  height: 560px;
+  height: 600px;
 }
 
 /* Categorical / dense charts: need more width so labels stay readable */
 .plot-frame--wide iframe {
   min-width: 860px;
-  height: 540px;
+  height: 580px;
 }
 
 .plot-frame--wide.plot-frame--legend iframe {
   min-width: 960px;
-  height: 640px;
+  height: 680px;
 }
 
 .plot-title {
@@ -380,22 +411,22 @@ body {
 @media screen and (max-width: 700px) {
   .plot-frame iframe {
     min-width: 640px;
-    height: 440px;
+    height: 480px;
   }
 
   .plot-frame--legend iframe {
     min-width: 680px;
-    height: 500px;
+    height: 540px;
   }
 
   .plot-frame--wide iframe {
     min-width: 720px;
-    height: 480px;
+    height: 520px;
   }
 
   .plot-frame--wide.plot-frame--legend iframe {
     min-width: 800px;
-    height: 560px;
+    height: 600px;
   }
 
   .project-name {

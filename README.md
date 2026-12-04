@@ -28,13 +28,74 @@
 
 ### Cleaned data (first rows)
 
-| gameid | league | side | result | gamelength | golddiffat15 | xpdiffat15 | killdiffat15 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| ESPORTSTMNT01_2690210 | LCKC | Blue | False | 28.55 | 107 | -1617 | -1 |
-| ESPORTSTMNT01_2690210 | LCKC | Red | True | 28.55 | -107 | 1617 | 1 |
-| ESPORTSTMNT01_2690219 | LCKC | Blue | False | 35.23 | -1763 | -906 | -2 |
-| ESPORTSTMNT01_2690219 | LCKC | Red | True | 35.23 | 1763 | 906 | 2 |
-| ESPORTSTMNT01_2690227 | LCKC | Blue | True | 32.87 | 1191 | 2298 | 2 |
+<div class="table-scroll" role="region" aria-label="Cleaned data sample" tabindex="0">
+<table>
+  <thead>
+    <tr>
+      <th>gameid</th>
+      <th>league</th>
+      <th>side</th>
+      <th>result</th>
+      <th>gamelength</th>
+      <th>golddiffat15</th>
+      <th>xpdiffat15</th>
+      <th>killdiffat15</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ESPORTSTMNT01_2690210</td>
+      <td>LCKC</td>
+      <td>Blue</td>
+      <td>False</td>
+      <td>28.55</td>
+      <td>107</td>
+      <td>-1617</td>
+      <td>-1</td>
+    </tr>
+    <tr>
+      <td>ESPORTSTMNT01_2690210</td>
+      <td>LCKC</td>
+      <td>Red</td>
+      <td>True</td>
+      <td>28.55</td>
+      <td>-107</td>
+      <td>1617</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>ESPORTSTMNT01_2690219</td>
+      <td>LCKC</td>
+      <td>Blue</td>
+      <td>False</td>
+      <td>35.23</td>
+      <td>-1763</td>
+      <td>-906</td>
+      <td>-2</td>
+    </tr>
+    <tr>
+      <td>ESPORTSTMNT01_2690219</td>
+      <td>LCKC</td>
+      <td>Red</td>
+      <td>True</td>
+      <td>35.23</td>
+      <td>1763</td>
+      <td>906</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>ESPORTSTMNT01_2690227</td>
+      <td>LCKC</td>
+      <td>Blue</td>
+      <td>True</td>
+      <td>32.87</td>
+      <td>1191</td>
+      <td>2298</td>
+      <td>2</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
 <details class="write-guide" open>
   <summary>Plot takeaways to flesh out</summary>

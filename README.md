@@ -1,5 +1,3 @@
-<p class="byline"><strong>Lindsay Tang</strong></p>
-
 ## Introduction
 
 <details class="write-guide" open>

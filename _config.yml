@@ -1,5 +1,7 @@
-remote_theme: pages-themes/cayman@0.2.0
+remote_theme: pages-themes/cayman@v0.2.0
 plugins:
   - jekyll-remote-theme
 title: "Snowball or Throw?"
-description: "How reliable is a 15 minute lead in pro League of Legends?"
+description: "How reliable is a 15-minute lead in pro League of Legends? A DSC 80 project at UCSD by Lindsay Tang."
+show_downloads: false
+google_analytics:

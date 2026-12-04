@@ -82,7 +82,7 @@ body {
   width: var(--map-width);
   pointer-events: none;
   z-index: 0;
-  opacity: 0.95;
+  opacity: 0.85;
   background-repeat: no-repeat;
   /* Width-fit, natural height — never stretch; JS pans until image bottom */
   background-size: 100% auto;

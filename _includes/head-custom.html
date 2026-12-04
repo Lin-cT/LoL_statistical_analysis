@@ -41,27 +41,38 @@
       ticking = false;
       var headerBottom = header ? header.getBoundingClientRect().bottom : 0;
       var scrolled = Math.max(0, window.scrollY || window.pageYOffset || 0);
+      var headerH = header ? header.offsetHeight : 0;
 
-      // Below the banner at first; pin flush to the top once you scroll past it.
-      var top = headerBottom > 0 ? headerBottom + 16 : 0;
+      // Sit flush under the gold header line (don't cover it). Pin to page top once header is gone.
+      var top = headerBottom > 0 ? headerBottom : 0;
       left.style.top = top + "px";
       right.style.top = top + "px";
       document.documentElement.style.setProperty("--map-top", top + "px");
 
-      var height = Math.max(280, window.innerHeight - top - 8);
+      var height = Math.max(280, window.innerHeight - top);
       left.style.height = height + "px";
       right.style.height = height + "px";
 
-      // background-size: 100% auto → drawn height from rail width, no stretching
+      // Size by width, but never shorter than the rail (zoom/crop only — no stretch).
       var railW = left.offsetWidth || 1;
       var drawnH = railW * (IMG_H / IMG_W);
+      if (drawnH < height) {
+        var zoom = height / drawnH;
+        drawnH = height;
+        railW = railW * zoom;
+      }
       var maxShift = Math.max(0, drawnH - height);
 
-      // Pan the map with page scroll until the bottom of the image is reached, then stop.
-      var shift = Math.min(scrolled * 0.55, maxShift);
+      // Don't pan the artwork until the rail hits the top of the page; then pan until image bottom.
+      var shift = 0;
+      if (top <= 0) {
+        var panScroll = Math.max(0, scrolled - headerH);
+        shift = Math.min(panScroll * 0.55, maxShift);
+      }
 
-      left.style.backgroundSize = "100% auto";
-      right.style.backgroundSize = "100% auto";
+      var size = railW + "px " + drawnH + "px";
+      left.style.backgroundSize = size;
+      right.style.backgroundSize = size;
       left.style.backgroundPosition = "right " + (-shift) + "px";
       right.style.backgroundPosition = "left " + (-shift) + "px";
     }

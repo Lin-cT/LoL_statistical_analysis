@@ -91,18 +91,60 @@ body {
   will-change: top, background-position, height;
 }
 
+.map-rail--left,
+.map-rail--right {
+  overflow: hidden;
+}
+
+/* Long soft dissolve into the page navy so the bottom never reads as a hard cut */
+.map-rail::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 20, 40, 0) 0%,
+    rgba(10, 20, 40, 0.12) 22%,
+    rgba(10, 20, 40, 0.4) 48%,
+    rgba(10, 20, 40, 0.72) 70%,
+    rgba(10, 20, 40, 0.92) 86%,
+    var(--lol-night) 100%
+  );
+  z-index: 1;
+}
+
 .map-rail--left {
   left: 0;
   background-image: url("../images/map-left.jpg");
   background-position: right top;
-  /* Side fade + bottom fade (no sharp bottom edge) */
+  /* Side fade + very gradual bottom fade */
   -webkit-mask-image:
-    linear-gradient(to right, #000 0%, #000 58%, transparent 100%),
-    linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
+    linear-gradient(to right, #000 0%, #000 55%, transparent 100%),
+    linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 42%,
+      rgba(0, 0, 0, 0.75) 58%,
+      rgba(0, 0, 0, 0.4) 72%,
+      rgba(0, 0, 0, 0.15) 86%,
+      transparent 100%
+    );
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, #000 0%, #000 58%, transparent 100%),
-    linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
+    linear-gradient(to right, #000 0%, #000 55%, transparent 100%),
+    linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 42%,
+      rgba(0, 0, 0, 0.75) 58%,
+      rgba(0, 0, 0, 0.4) 72%,
+      rgba(0, 0, 0, 0.15) 86%,
+      transparent 100%
+    );
   mask-composite: intersect;
 }
 
@@ -111,12 +153,28 @@ body {
   background-image: url("../images/map-right.jpg");
   background-position: left top;
   -webkit-mask-image:
-    linear-gradient(to left, #000 0%, #000 58%, transparent 100%),
-    linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
+    linear-gradient(to left, #000 0%, #000 55%, transparent 100%),
+    linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 42%,
+      rgba(0, 0, 0, 0.75) 58%,
+      rgba(0, 0, 0, 0.4) 72%,
+      rgba(0, 0, 0, 0.15) 86%,
+      transparent 100%
+    );
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to left, #000 0%, #000 58%, transparent 100%),
-    linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.35) 82%, transparent 100%);
+    linear-gradient(to left, #000 0%, #000 55%, transparent 100%),
+    linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 42%,
+      rgba(0, 0, 0, 0.75) 58%,
+      rgba(0, 0, 0, 0.4) 72%,
+      rgba(0, 0, 0, 0.15) 86%,
+      transparent 100%
+    );
   mask-composite: intersect;
 }
 
